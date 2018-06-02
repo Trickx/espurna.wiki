@@ -2,14 +2,14 @@
 
 The wiring of this project is straight forward. I used a NodeMCU board to host ESPurna.  
 The Geiger counter itself is based on aa Arduino-ready Kit from [RH Electronics](http://www.rhelectronics.net/store/radiation-detector-geiger-counter-diy-kit-second-edition.html).
-![Wiring Diagram](https://github.com/Trickx/espurna/blob/dev/images/projects/geiger_wiring_diagram.png)
+![Wiring Diagram](https://github.com/Trickx/espurna/blob/dev/images/devices//geiger_wiring_diagram.png)
 The Geiger board is prepared for two variants of interrupt outputs. I soldered the C-Int type, consisting of 10nF capacitor in front of the output. The corresponding impulse looks like this.
 
-![Scope screenshot of Geiger impulse](https://github.com/Trickx/espurna/blob/dev/images/geiger/geiger_scope_single_pulse.png)
+![Scope screenshot of Geiger impulse](https://github.com/Trickx/espurna/blob/dev/images/devices/geiger_scope_single_pulse.png)
 
 Yes, I know the NodeMCU is a 3V3 powered device, while the Geiger board runs at 5V. Well, the interrupt impuls shows a peak of below 4V and it did not kill my NodeMCU, yet. Use this wiring at your own risk :-) However the impuls shows a width of 20ms, so I decided to go with a debounce time of 25ms, just to be sure. Debouncing does not seem to be required here, but I wanted to be on the safe side. I will test the system with different settings but for the moment rising edge detection is configured. The closest time between two impulses I could fetch while playing with the scope was about 50ms. This would result in a quiet high radiation level.
 
-![Scope screenshot of 2 folowing Geiger impulses](https://github.com/Trickx/espurna/blob/dev/images/geiger/geiger_scope_following_pulses.png)
+![Scope screenshot of 2 folowing Geiger impulses](https://github.com/Trickx/espurna/blob/dev/images/devices/geiger_scope_following_pulses.png)
 
 ## Calibration
 The Geiger counter board generates an interrupt per detection.
