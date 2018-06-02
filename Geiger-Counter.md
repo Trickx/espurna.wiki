@@ -34,8 +34,18 @@ The average of this station is around ~0,075 Sv/h.
 
 This leads to a conversion factor of ~ 0,0041666 (inverse= 240), which is my default conversion factor for now for my instance of the SBM-20 tube.
 
+I recommend to configure a read/counti interval of at least a minute to get stable results.
+Averaging does not makes sense for impulse counting, since the longer the count interval, the more stable are the results anyway.
+
+![ESPurna Configuration Page](https://github.com/Trickx/espurna/blob/dev/images/devices/geiger_espurna_configuration.png)
+
 ## Result Visualisation
 I'm using an InfluxDB and Grafana stack to visualise my sensor data. The screenshot below illustrates a typical result from the sensor. On the left hand side the values are dispalyed in the unit "µSv/h", while on the right hand side "counts per minute" are given. 
 
 ![Grafana dashboard for the Geiger Counter](https://github.com/Trickx/espurna/blob/dev/images/devices/geiger_grafana_dashboard.png)
+
+The last values are mentioned on the status page of the device's webpage.
+![ESPurna Status Page](https://github.com/Trickx/espurna/blob/dev/images/devices/geiger_espurna_status.png)
+
+
 
