@@ -33,3 +33,9 @@ The German "Bundesamt für Strahlenschutz" (Federal Office for Radiation Protect
 The average of this station is around ~0,075 Sv/h.
 
 This leads to a conversion factor of ~ 0,0041666 (inverse= 240), which is my default conversion factor for now for my instance of the SBM-20 tube.
+
+## Result Visualisation
+I'm using an InfluxDB and Grafana stack to visualise my sensor data. The screenshot below illustrates a typical result from the sensor. On the left hand side the values are dispalyed in the unit "µSv/h", while on the right hand side "counts per minute" are given. 
+
+![Grafana dashboard for the Geiger Counter](https://github.com/Trickx/espurna/blob/dev/images/devices/geiger_grafana_dashboard.png)
+
